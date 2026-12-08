@@ -1,0 +1,52 @@
+decompiled_asis.c:3:1: error: unknown type name ‘uint32_t’
+    3 | uint32_t fcn.1400016d0(int64_t arg1, int64_t arg2, int64_t arg3)
+      | ^~~~~~~~
+decompiled_asis.c:1:1: note: ‘uint32_t’ is defined in header ‘<stdint.h>’; this is probably fixable by adding ‘#include <stdint.h>’
+  +++ |+#include <stdint.h>
+    1 | // rz-ghidra output concatenated verbatim (no edits)
+decompiled_asis.c:3:13: error: invalid suffix "d0" on floating constant
+    3 | uint32_t fcn.1400016d0(int64_t arg1, int64_t arg2, int64_t arg3)
+      |             ^~~~~~~~~~
+decompiled_asis.c:3:13: error: expected ‘=’, ‘,’, ‘;’, ‘asm’ or ‘__attribute__’ before numeric constant
+decompiled_asis.c:14:1: error: unknown type name ‘undefined8’
+   14 | undefined8 fcn.1400016f1(int64_t arg1, int64_t arg2)
+      | ^~~~~~~~~~
+decompiled_asis.c:14:15: error: invalid suffix "f1" on floating constant
+   14 | undefined8 fcn.1400016f1(int64_t arg1, int64_t arg2)
+      |               ^~~~~~~~~~
+decompiled_asis.c:14:15: error: expected ‘=’, ‘,’, ‘;’, ‘asm’ or ‘__attribute__’ before numeric constant
+decompiled_asis.c:32:24: error: invalid suffix "d0" on floating constant
+   32 |             iVar1 = fcn.1400016d0((uint64_t)var_1ch[0], (uint64_t)var_20h, (uint64_t)var_28h._4_4_);
+      |                        ^~~~~~~~~~
+decompiled_asis.c:45:1: error: unknown type name ‘int32_t’
+   45 | int32_t fcn.140001788(int64_t arg1, long long unsigned int arg2, long long unsigned int arg3)
+      | ^~~~~~~
+decompiled_asis.c:45:1: note: ‘int32_t’ is defined in header ‘<stdint.h>’; this is probably fixable by adding ‘#include <stdint.h>’
+decompiled_asis.c:45:12: error: expected ‘=’, ‘,’, ‘;’, ‘asm’ or ‘__attribute__’ before numeric constant
+   45 | int32_t fcn.140001788(int64_t arg1, long long unsigned int arg2, long long unsigned int arg3)
+      |            ^~~~~~~~~~
+decompiled_asis.c:81:1: error: unknown type name ‘undefined8’
+   81 | undefined8 fcn.1400017cf(int64_t arg1, int64_t arg2)
+      | ^~~~~~~~~~
+decompiled_asis.c:81:15: error: invalid suffix "cf" on floating constant
+   81 | undefined8 fcn.1400017cf(int64_t arg1, int64_t arg2)
+      |               ^~~~~~~~~~
+decompiled_asis.c:81:15: error: expected ‘=’, ‘,’, ‘;’, ‘asm’ or ‘__attribute__’ before numeric constant
+decompiled_asis.c:100:8: error: invalid suffix "a80" on floating constant
+  100 |     fcn.140001a80();
+      |        ^~~~~~~~~~
+decompiled_asis.c:107:16: error: invalid suffix "f1" on floating constant
+  107 |     iVar2 = fcn.1400016f1((int64_t)arg1_00, (int64_t)&var_2ch);
+      |                ^~~~~~~~~~
+decompiled_asis.c:116:12: error: invalid suffix "d1" on floating constant
+  116 |         fcn.1400014d1((int64_t)arg1_00, (uint64_t)uVar1);
+      |            ^~~~~~~~~~
+decompiled_asis.c:123:61: error: invalid suffix "d2" on floating constant
+  123 |             (*(code *)0x16588)(hKey, "Activated", 0, 1, data.1400110d2, 4);
+      |                                                             ^~~~~~~~~~
+decompiled_asis.c:138:9: error: expected ‘=’, ‘,’, ‘;’, ‘asm’ or ‘__attribute__’ before numeric constant
+  138 | void fcn.140001600(int64_t arg1)
+      |         ^~~~~~~~~~
+decompiled_asis.c:160:28: error: invalid suffix "b4" on floating constant
+  160 |                 uVar2 = fcn.1400014b4((int64_t)&var_208h, 0x40, 0x140011027, arg1 & 0xffffffff);
+      |                            ^~~~~~~~~~

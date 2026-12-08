@@ -1,0 +1,7 @@
+# Run rizin from the repo root. Path is relative to the repo root.
+e ghidra.sleighhome=tools/cutter-root/usr/lib/rizin/plugins/rz_ghidra_sleigh
+aaa
+afn validate_license_guess @ 0x1400016f1
+afn checksum_guess @ 0x1400016d0
+afn apply_discount_guess @ 0x140001788
+s 0x1400016f1

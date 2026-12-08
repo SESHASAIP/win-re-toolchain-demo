@@ -1,0 +1,10 @@
+01_inspect_pe_imports rc=0 1s
+02_search_strings rc=0 25s
+03_trace_keyformat rc=0 23s
+04_function_validate rc=0 23s
+05_function_checksum rc=0 25s
+06_function_discount rc=0 24s
+07_trace_registry rc=0 24s
+08_managed_members rc=0 2s
+09_guided_workflows rc=0 0s
+ALL_DONE

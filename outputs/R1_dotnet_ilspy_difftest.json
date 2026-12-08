@@ -1,0 +1,1066 @@
+[
+ {
+  "input": [
+   "1A5C-4D3C-CA26-833D",
+   "200"
+  ],
+  "match": true,
+  "orig": {
+   "rc": 0,
+   "out": "License OK, tier=Basic\nPrice for 200 seats: 18810\n",
+   "exc": "",
+   "file": "[license]\nkey=1A5C-4D3C-CA26-833D\ntier=1\n"
+  },
+  "rebuild": {
+   "rc": 0,
+   "out": "License OK, tier=Basic\nPrice for 200 seats: 18810\n",
+   "exc": "",
+   "file": "[license]\nkey=1A5C-4D3C-CA26-833D\ntier=1\n"
+  }
+ },
+ {
+  "input": [
+   "118B-2516-3031-BDB5",
+   "49"
+  ],
+  "match": true,
+  "orig": {
+   "rc": 0,
+   "out": "License OK, tier=Basic\nPrice for 49 seats: 4851\n",
+   "exc": "",
+   "file": "[license]\nkey=118B-2516-3031-BDB5\ntier=1\n"
+  },
+  "rebuild": {
+   "rc": 0,
+   "out": "License OK, tier=Basic\nPrice for 49 seats: 4851\n",
+   "exc": "",
+   "file": "[license]\nkey=118B-2516-3031-BDB5\ntier=1\n"
+  }
+ },
+ {
+  "input": [
+   "11DB-6DEC-1332-A698",
+   "1"
+  ],
+  "match": true,
+  "orig": {
+   "rc": 0,
+   "out": "License OK, tier=Basic\nPrice for 1 seats: 99\n",
+   "exc": "",
+   "file": "[license]\nkey=11DB-6DEC-1332-A698\ntier=1\n"
+  },
+  "rebuild": {
+   "rc": 0,
+   "out": "License OK, tier=Basic\nPrice for 1 seats: 99\n",
+   "exc": "",
+   "file": "[license]\nkey=11DB-6DEC-1332-A698\ntier=1\n"
+  }
+ },
+ {
+  "input": [
+   "1DE0-D61A-23C4-8A21",
+   "10"
+  ],
+  "match": true,
+  "orig": {
+   "rc": 0,
+   "out": "License OK, tier=Basic\nPrice for 10 seats: 990\n",
+   "exc": "",
+   "file": "[license]\nkey=1DE0-D61A-23C4-8A21\ntier=1\n"
+  },
+  "rebuild": {
+   "rc": 0,
+   "out": "License OK, tier=Basic\nPrice for 10 seats: 990\n",
+   "exc": "",
+   "file": "[license]\nkey=1DE0-D61A-23C4-8A21\ntier=1\n"
+  }
+ },
+ {
+  "input": [
+   "12E7-D95A-1E43-D6DF",
+   "51"
+  ],
+  "match": true,
+  "orig": {
+   "rc": 0,
+   "out": "License OK, tier=Basic\nPrice for 51 seats: 4796.55\n",
+   "exc": "",
+   "file": "[license]\nkey=12E7-D95A-1E43-D6DF\ntier=1\n"
+  },
+  "rebuild": {
+   "rc": 0,
+   "out": "License OK, tier=Basic\nPrice for 51 seats: 4796.55\n",
+   "exc": "",
+   "file": "[license]\nkey=12E7-D95A-1E43-D6DF\ntier=1\n"
+  }
+ },
+ {
+  "input": [
+   "13F6-724C-1FAC-859D",
+   "51"
+  ],
+  "match": true,
+  "orig": {
+   "rc": 0,
+   "out": "License OK, tier=Basic\nPrice for 51 seats: 4796.55\n",
+   "exc": "",
+   "file": "[license]\nkey=13F6-724C-1FAC-859D\ntier=1\n"
+  },
+  "rebuild": {
+   "rc": 0,
+   "out": "License OK, tier=Basic\nPrice for 51 seats: 4796.55\n",
+   "exc": "",
+   "file": "[license]\nkey=13F6-724C-1FAC-859D\ntier=1\n"
+  }
+ },
+ {
+  "input": [
+   "1CB1-1963-7131-1B4E",
+   "1"
+  ],
+  "match": true,
+  "orig": {
+   "rc": 0,
+   "out": "License OK, tier=Basic\nPrice for 1 seats: 99\n",
+   "exc": "",
+   "file": "[license]\nkey=1CB1-1963-7131-1B4E\ntier=1\n"
+  },
+  "rebuild": {
+   "rc": 0,
+   "out": "License OK, tier=Basic\nPrice for 1 seats: 99\n",
+   "exc": "",
+   "file": "[license]\nkey=1CB1-1963-7131-1B4E\ntier=1\n"
+  }
+ },
+ {
+  "input": [
+   "1442-9447-D699-70F3",
+   "10"
+  ],
+  "match": true,
+  "orig": {
+   "rc": 0,
+   "out": "License OK, tier=Basic\nPrice for 10 seats: 990\n",
+   "exc": "",
+   "file": "[license]\nkey=1442-9447-D699-70F3\ntier=1\n"
+  },
+  "rebuild": {
+   "rc": 0,
+   "out": "License OK, tier=Basic\nPrice for 10 seats: 990\n",
+   "exc": "",
+   "file": "[license]\nkey=1442-9447-D699-70F3\ntier=1\n"
+  }
+ },
+ {
+  "input": [
+   "23C4-9DF1-5C88-0362",
+   "1"
+  ],
+  "match": true,
+  "orig": {
+   "rc": 0,
+   "out": "License OK, tier=Pro\nPrice for 1 seats: 84.15\n",
+   "exc": "",
+   "file": "[license]\nkey=23C4-9DF1-5C88-0362\ntier=2\n"
+  },
+  "rebuild": {
+   "rc": 0,
+   "out": "License OK, tier=Pro\nPrice for 1 seats: 84.15\n",
+   "exc": "",
+   "file": "[license]\nkey=23C4-9DF1-5C88-0362\ntier=2\n"
+  }
+ },
+ {
+  "input": [
+   "2603-BEAA-31E2-FAC2",
+   "51"
+  ],
+  "match": true,
+  "orig": {
+   "rc": 0,
+   "out": "License OK, tier=Pro\nPrice for 51 seats: 4039.2\n",
+   "exc": "",
+   "file": "[license]\nkey=2603-BEAA-31E2-FAC2\ntier=2\n"
+  },
+  "rebuild": {
+   "rc": 0,
+   "out": "License OK, tier=Pro\nPrice for 51 seats: 4039.2\n",
+   "exc": "",
+   "file": "[license]\nkey=2603-BEAA-31E2-FAC2\ntier=2\n"
+  }
+ },
+ {
+  "input": [
+   "2202-1E84-6973-5D30",
+   "50"
+  ],
+  "match": true,
+  "orig": {
+   "rc": 0,
+   "out": "License OK, tier=Pro\nPrice for 50 seats: 3960\n",
+   "exc": "",
+   "file": "[license]\nkey=2202-1E84-6973-5D30\ntier=2\n"
+  },
+  "rebuild": {
+   "rc": 0,
+   "out": "License OK, tier=Pro\nPrice for 50 seats: 3960\n",
+   "exc": "",
+   "file": "[license]\nkey=2202-1E84-6973-5D30\ntier=2\n"
+  }
+ },
+ {
+  "input": [
+   "2DAE-A0D7-EE63-E119",
+   "51"
+  ],
+  "match": true,
+  "orig": {
+   "rc": 0,
+   "out": "License OK, tier=Pro\nPrice for 51 seats: 4039.2\n",
+   "exc": "",
+   "file": "[license]\nkey=2DAE-A0D7-EE63-E119\ntier=2\n"
+  },
+  "rebuild": {
+   "rc": 0,
+   "out": "License OK, tier=Pro\nPrice for 51 seats: 4039.2\n",
+   "exc": "",
+   "file": "[license]\nkey=2DAE-A0D7-EE63-E119\ntier=2\n"
+  }
+ },
+ {
+  "input": [
+   "2E80-B921-997B-4519",
+   "10"
+  ],
+  "match": true,
+  "orig": {
+   "rc": 0,
+   "out": "License OK, tier=Pro\nPrice for 10 seats: 841.5\n",
+   "exc": "",
+   "file": "[license]\nkey=2E80-B921-997B-4519\ntier=2\n"
+  },
+  "rebuild": {
+   "rc": 0,
+   "out": "License OK, tier=Pro\nPrice for 10 seats: 841.5\n",
+   "exc": "",
+   "file": "[license]\nkey=2E80-B921-997B-4519\ntier=2\n"
+  }
+ },
+ {
+  "input": [
+   "25C0-7CFA-29E8-5E25",
+   "51"
+  ],
+  "match": true,
+  "orig": {
+   "rc": 0,
+   "out": "License OK, tier=Pro\nPrice for 51 seats: 4039.2\n",
+   "exc": "",
+   "file": "[license]\nkey=25C0-7CFA-29E8-5E25\ntier=2\n"
+  },
+  "rebuild": {
+   "rc": 0,
+   "out": "License OK, tier=Pro\nPrice for 51 seats: 4039.2\n",
+   "exc": "",
+   "file": "[license]\nkey=25C0-7CFA-29E8-5E25\ntier=2\n"
+  }
+ },
+ {
+  "input": [
+   "299B-FD7F-AFDC-F42F",
+   "200"
+  ],
+  "match": true,
+  "orig": {
+   "rc": 0,
+   "out": "License OK, tier=Pro\nPrice for 200 seats: 15840\n",
+   "exc": "",
+   "file": "[license]\nkey=299B-FD7F-AFDC-F42F\ntier=2\n"
+  },
+  "rebuild": {
+   "rc": 0,
+   "out": "License OK, tier=Pro\nPrice for 200 seats: 15840\n",
+   "exc": "",
+   "file": "[license]\nkey=299B-FD7F-AFDC-F42F\ntier=2\n"
+  }
+ },
+ {
+  "input": [
+   "2E5C-936C-257A-37B1",
+   "1"
+  ],
+  "match": true,
+  "orig": {
+   "rc": 0,
+   "out": "License OK, tier=Pro\nPrice for 1 seats: 84.15\n",
+   "exc": "",
+   "file": "[license]\nkey=2E5C-936C-257A-37B1\ntier=2\n"
+  },
+  "rebuild": {
+   "rc": 0,
+   "out": "License OK, tier=Pro\nPrice for 1 seats: 84.15\n",
+   "exc": "",
+   "file": "[license]\nkey=2E5C-936C-257A-37B1\ntier=2\n"
+  }
+ },
+ {
+  "input": [
+   "3D61-5475-AF21-8E7C",
+   "10"
+  ],
+  "match": true,
+  "orig": {
+   "rc": 0,
+   "out": "License OK, tier=Enterprise\nPrice for 10 seats: 693\n",
+   "exc": "",
+   "file": "[license]\nkey=3D61-5475-AF21-8E7C\ntier=3\n"
+  },
+  "rebuild": {
+   "rc": 0,
+   "out": "License OK, tier=Enterprise\nPrice for 10 seats: 693\n",
+   "exc": "",
+   "file": "[license]\nkey=3D61-5475-AF21-8E7C\ntier=3\n"
+  }
+ },
+ {
+  "input": [
+   "3FA5-D7E8-1412-CDF6",
+   "200"
+  ],
+  "match": true,
+  "orig": {
+   "rc": 0,
+   "out": "License OK, tier=Enterprise\nPrice for 200 seats: 13464\n",
+   "exc": "",
+   "file": "[license]\nkey=3FA5-D7E8-1412-CDF6\ntier=3\n"
+  },
+  "rebuild": {
+   "rc": 0,
+   "out": "License OK, tier=Enterprise\nPrice for 200 seats: 13464\n",
+   "exc": "",
+   "file": "[license]\nkey=3FA5-D7E8-1412-CDF6\ntier=3\n"
+  }
+ },
+ {
+  "input": [
+   "327B-A0A3-AE24-D0A3",
+   "200"
+  ],
+  "match": true,
+  "orig": {
+   "rc": 0,
+   "out": "License OK, tier=Enterprise\nPrice for 200 seats: 13464\n",
+   "exc": "",
+   "file": "[license]\nkey=327B-A0A3-AE24-D0A3\ntier=3\n"
+  },
+  "rebuild": {
+   "rc": 0,
+   "out": "License OK, tier=Enterprise\nPrice for 200 seats: 13464\n",
+   "exc": "",
+   "file": "[license]\nkey=327B-A0A3-AE24-D0A3\ntier=3\n"
+  }
+ },
+ {
+  "input": [
+   "3B34-FE4C-E993-2B4A",
+   "1"
+  ],
+  "match": true,
+  "orig": {
+   "rc": 0,
+   "out": "License OK, tier=Enterprise\nPrice for 1 seats: 69.3\n",
+   "exc": "",
+   "file": "[license]\nkey=3B34-FE4C-E993-2B4A\ntier=3\n"
+  },
+  "rebuild": {
+   "rc": 0,
+   "out": "License OK, tier=Enterprise\nPrice for 1 seats: 69.3\n",
+   "exc": "",
+   "file": "[license]\nkey=3B34-FE4C-E993-2B4A\ntier=3\n"
+  }
+ },
+ {
+  "input": [
+   "32FE-8A35-F2BD-A765",
+   "200"
+  ],
+  "match": true,
+  "orig": {
+   "rc": 0,
+   "out": "License OK, tier=Enterprise\nPrice for 200 seats: 13464\n",
+   "exc": "",
+   "file": "[license]\nkey=32FE-8A35-F2BD-A765\ntier=3\n"
+  },
+  "rebuild": {
+   "rc": 0,
+   "out": "License OK, tier=Enterprise\nPrice for 200 seats: 13464\n",
+   "exc": "",
+   "file": "[license]\nkey=32FE-8A35-F2BD-A765\ntier=3\n"
+  }
+ },
+ {
+  "input": [
+   "3214-1F10-9E84-2C0F",
+   "200"
+  ],
+  "match": true,
+  "orig": {
+   "rc": 0,
+   "out": "License OK, tier=Enterprise\nPrice for 200 seats: 13464\n",
+   "exc": "",
+   "file": "[license]\nkey=3214-1F10-9E84-2C0F\ntier=3\n"
+  },
+  "rebuild": {
+   "rc": 0,
+   "out": "License OK, tier=Enterprise\nPrice for 200 seats: 13464\n",
+   "exc": "",
+   "file": "[license]\nkey=3214-1F10-9E84-2C0F\ntier=3\n"
+  }
+ },
+ {
+  "input": [
+   "3E42-91B6-C586-C7A9",
+   "200"
+  ],
+  "match": true,
+  "orig": {
+   "rc": 0,
+   "out": "License OK, tier=Enterprise\nPrice for 200 seats: 13464\n",
+   "exc": "",
+   "file": "[license]\nkey=3E42-91B6-C586-C7A9\ntier=3\n"
+  },
+  "rebuild": {
+   "rc": 0,
+   "out": "License OK, tier=Enterprise\nPrice for 200 seats: 13464\n",
+   "exc": "",
+   "file": "[license]\nkey=3E42-91B6-C586-C7A9\ntier=3\n"
+  }
+ },
+ {
+  "input": [
+   "3B1A-0B8D-EC63-392F",
+   "49"
+  ],
+  "match": true,
+  "orig": {
+   "rc": 0,
+   "out": "License OK, tier=Enterprise\nPrice for 49 seats: 3395.7\n",
+   "exc": "",
+   "file": "[license]\nkey=3B1A-0B8D-EC63-392F\ntier=3\n"
+  },
+  "rebuild": {
+   "rc": 0,
+   "out": "License OK, tier=Enterprise\nPrice for 49 seats: 3395.7\n",
+   "exc": "",
+   "file": "[license]\nkey=3B1A-0B8D-EC63-392F\ntier=3\n"
+  }
+ },
+ {
+  "input": [
+   "0123-4567-89AB-D8D6",
+   "10"
+  ],
+  "match": true,
+  "orig": {
+   "rc": 1,
+   "out": "Invalid license key: 0123-4567-89AB-D8D6\n",
+   "exc": "",
+   "file": null
+  },
+  "rebuild": {
+   "rc": 1,
+   "out": "Invalid license key: 0123-4567-89AB-D8D6\n",
+   "exc": "",
+   "file": null
+  }
+ },
+ {
+  "input": [
+   "4123-4567-89AB-18D6",
+   "10"
+  ],
+  "match": true,
+  "orig": {
+   "rc": 1,
+   "out": "Invalid license key: 4123-4567-89AB-18D6\n",
+   "exc": "",
+   "file": null
+  },
+  "rebuild": {
+   "rc": 1,
+   "out": "Invalid license key: 4123-4567-89AB-18D6\n",
+   "exc": "",
+   "file": null
+  }
+ },
+ {
+  "input": [
+   "7123-4567-89AB-48D6",
+   "10"
+  ],
+  "match": true,
+  "orig": {
+   "rc": 1,
+   "out": "Invalid license key: 7123-4567-89AB-48D6\n",
+   "exc": "",
+   "file": null
+  },
+  "rebuild": {
+   "rc": 1,
+   "out": "Invalid license key: 7123-4567-89AB-48D6\n",
+   "exc": "",
+   "file": null
+  }
+ },
+ {
+  "input": [
+   "F123-4567-89AB-C8D6",
+   "10"
+  ],
+  "match": true,
+  "orig": {
+   "rc": 1,
+   "out": "Invalid license key: F123-4567-89AB-C8D6\n",
+   "exc": "",
+   "file": null
+  },
+  "rebuild": {
+   "rc": 1,
+   "out": "Invalid license key: F123-4567-89AB-C8D6\n",
+   "exc": "",
+   "file": null
+  }
+ },
+ {
+  "input": [
+   "2560-3BF3-FCC5-3132",
+   "10"
+  ],
+  "match": true,
+  "orig": {
+   "rc": 1,
+   "out": "Invalid license key: 2560-3BF3-FCC5-3132\n",
+   "exc": "",
+   "file": null
+  },
+  "rebuild": {
+   "rc": 1,
+   "out": "Invalid license key: 2560-3BF3-FCC5-3132\n",
+   "exc": "",
+   "file": null
+  }
+ },
+ {
+  "input": [
+   "21E2-6FB8-932A-D1AD",
+   "10"
+  ],
+  "match": true,
+  "orig": {
+   "rc": 1,
+   "out": "Invalid license key: 21E2-6FB8-932A-D1AD\n",
+   "exc": "",
+   "file": null
+  },
+  "rebuild": {
+   "rc": 1,
+   "out": "Invalid license key: 21E2-6FB8-932A-D1AD\n",
+   "exc": "",
+   "file": null
+  }
+ },
+ {
+  "input": [
+   "2423-7EC7-CBB9-0797",
+   "10"
+  ],
+  "match": true,
+  "orig": {
+   "rc": 1,
+   "out": "Invalid license key: 2423-7EC7-CBB9-0797\n",
+   "exc": "",
+   "file": null
+  },
+  "rebuild": {
+   "rc": 1,
+   "out": "Invalid license key: 2423-7EC7-CBB9-0797\n",
+   "exc": "",
+   "file": null
+  }
+ },
+ {
+  "input": [
+   "2C82-FE36-2941-3C10",
+   "10"
+  ],
+  "match": true,
+  "orig": {
+   "rc": 1,
+   "out": "Invalid license key: 2C82-FE36-2941-3C10\n",
+   "exc": "",
+   "file": null
+  },
+  "rebuild": {
+   "rc": 1,
+   "out": "Invalid license key: 2C82-FE36-2941-3C10\n",
+   "exc": "",
+   "file": null
+  }
+ },
+ {
+  "input": [
+   "2552-E5FB-CDA4-3007",
+   "10"
+  ],
+  "match": true,
+  "orig": {
+   "rc": 1,
+   "out": "Invalid license key: 2552-E5FB-CDA4-3007\n",
+   "exc": "",
+   "file": null
+  },
+  "rebuild": {
+   "rc": 1,
+   "out": "Invalid license key: 2552-E5FB-CDA4-3007\n",
+   "exc": "",
+   "file": null
+  }
+ },
+ {
+  "input": [
+   "28E4-461B-DC6D-F87B",
+   "10"
+  ],
+  "match": true,
+  "orig": {
+   "rc": 1,
+   "out": "Invalid license key: 28E4-461B-DC6D-F87B\n",
+   "exc": "",
+   "file": null
+  },
+  "rebuild": {
+   "rc": 1,
+   "out": "Invalid license key: 28E4-461B-DC6D-F87B\n",
+   "exc": "",
+   "file": null
+  }
+ },
+ {
+  "input": [
+   "2abc-1234-0f0f-91b6",
+   "10"
+  ],
+  "match": true,
+  "orig": {
+   "rc": 0,
+   "out": "License OK, tier=Pro\nPrice for 10 seats: 841.5\n",
+   "exc": "",
+   "file": "[license]\nkey=2abc-1234-0f0f-91b6\ntier=2\n"
+  },
+  "rebuild": {
+   "rc": 0,
+   "out": "License OK, tier=Pro\nPrice for 10 seats: 841.5\n",
+   "exc": "",
+   "file": "[license]\nkey=2abc-1234-0f0f-91b6\ntier=2\n"
+  }
+ },
+ {
+  "input": [
+   "2ABC-1234-0F0F-91B6",
+   "0"
+  ],
+  "match": true,
+  "orig": {
+   "rc": 0,
+   "out": "License OK, tier=Pro\nPrice for 0 seats: 0\n",
+   "exc": "",
+   "file": "[license]\nkey=2ABC-1234-0F0F-91B6\ntier=2\n"
+  },
+  "rebuild": {
+   "rc": 0,
+   "out": "License OK, tier=Pro\nPrice for 0 seats: 0\n",
+   "exc": "",
+   "file": "[license]\nkey=2ABC-1234-0F0F-91B6\ntier=2\n"
+  }
+ },
+ {
+  "input": [
+   "2ABC-1234-0F0F-91B6",
+   "-5"
+  ],
+  "match": true,
+  "orig": {
+   "rc": 0,
+   "out": "License OK, tier=Pro\nPrice for -5 seats: -420.75\n",
+   "exc": "",
+   "file": "[license]\nkey=2ABC-1234-0F0F-91B6\ntier=2\n"
+  },
+  "rebuild": {
+   "rc": 0,
+   "out": "License OK, tier=Pro\nPrice for -5 seats: -420.75\n",
+   "exc": "",
+   "file": "[license]\nkey=2ABC-1234-0F0F-91B6\ntier=2\n"
+  }
+ },
+ {
+  "input": [
+   "2ABC-1234-0F0F-91B6",
+   "abc"
+  ],
+  "match": true,
+  "orig": {
+   "rc": -6,
+   "out": "",
+   "exc": "Unhandled exception. System.FormatException: The input string 'abc' was not in a correct format.",
+   "file": null
+  },
+  "rebuild": {
+   "rc": -6,
+   "out": "",
+   "exc": "Unhandled exception. System.FormatException: The input string 'abc' was not in a correct format.",
+   "file": null
+  }
+ },
+ {
+  "input": [
+   "2ABC-1234-0F0F-91B6",
+   "50"
+  ],
+  "match": true,
+  "orig": {
+   "rc": 0,
+   "out": "License OK, tier=Pro\nPrice for 50 seats: 3960\n",
+   "exc": "",
+   "file": "[license]\nkey=2ABC-1234-0F0F-91B6\ntier=2\n"
+  },
+  "rebuild": {
+   "rc": 0,
+   "out": "License OK, tier=Pro\nPrice for 50 seats: 3960\n",
+   "exc": "",
+   "file": "[license]\nkey=2ABC-1234-0F0F-91B6\ntier=2\n"
+  }
+ },
+ {
+  "input": [
+   "2ABC-1234-0F0F-91B6",
+   "49"
+  ],
+  "match": true,
+  "orig": {
+   "rc": 0,
+   "out": "License OK, tier=Pro\nPrice for 49 seats: 4123.35\n",
+   "exc": "",
+   "file": "[license]\nkey=2ABC-1234-0F0F-91B6\ntier=2\n"
+  },
+  "rebuild": {
+   "rc": 0,
+   "out": "License OK, tier=Pro\nPrice for 49 seats: 4123.35\n",
+   "exc": "",
+   "file": "[license]\nkey=2ABC-1234-0F0F-91B6\ntier=2\n"
+  }
+ },
+ {
+  "input": [
+   "2ABC-1234-0F0F-91B6",
+   "100000"
+  ],
+  "match": true,
+  "orig": {
+   "rc": 0,
+   "out": "License OK, tier=Pro\nPrice for 100000 seats: 7920000\n",
+   "exc": "",
+   "file": "[license]\nkey=2ABC-1234-0F0F-91B6\ntier=2\n"
+  },
+  "rebuild": {
+   "rc": 0,
+   "out": "License OK, tier=Pro\nPrice for 100000 seats: 7920000\n",
+   "exc": "",
+   "file": "[license]\nkey=2ABC-1234-0F0F-91B6\ntier=2\n"
+  }
+ },
+ {
+  "input": [
+   "2ABC-1234-0F0F-91B6",
+   "300000"
+  ],
+  "match": true,
+  "orig": {
+   "rc": 0,
+   "out": "License OK, tier=Pro\nPrice for 300000 seats: 23760000\n",
+   "exc": "",
+   "file": "[license]\nkey=2ABC-1234-0F0F-91B6\ntier=2\n"
+  },
+  "rebuild": {
+   "rc": 0,
+   "out": "License OK, tier=Pro\nPrice for 300000 seats: 23760000\n",
+   "exc": "",
+   "file": "[license]\nkey=2ABC-1234-0F0F-91B6\ntier=2\n"
+  }
+ },
+ {
+  "input": [
+   "2ABC-1234-0F0F-91B",
+   "10"
+  ],
+  "match": true,
+  "orig": {
+   "rc": 1,
+   "out": "Invalid license key: 2ABC-1234-0F0F-91B\n",
+   "exc": "",
+   "file": null
+  },
+  "rebuild": {
+   "rc": 1,
+   "out": "Invalid license key: 2ABC-1234-0F0F-91B\n",
+   "exc": "",
+   "file": null
+  }
+ },
+ {
+  "input": [
+   "2ABC-1234-0F0F-91B60",
+   "10"
+  ],
+  "match": true,
+  "orig": {
+   "rc": 1,
+   "out": "Invalid license key: 2ABC-1234-0F0F-91B60\n",
+   "exc": "",
+   "file": null
+  },
+  "rebuild": {
+   "rc": 1,
+   "out": "Invalid license key: 2ABC-1234-0F0F-91B60\n",
+   "exc": "",
+   "file": null
+  }
+ },
+ {
+  "input": [
+   "2ABC_1234_0F0F_91B6",
+   "10"
+  ],
+  "match": true,
+  "orig": {
+   "rc": 1,
+   "out": "Invalid license key: 2ABC_1234_0F0F_91B6\n",
+   "exc": "",
+   "file": null
+  },
+  "rebuild": {
+   "rc": 1,
+   "out": "Invalid license key: 2ABC_1234_0F0F_91B6\n",
+   "exc": "",
+   "file": null
+  }
+ },
+ {
+  "input": [
+   "2ABC12340F0F91B6",
+   "10"
+  ],
+  "match": true,
+  "orig": {
+   "rc": 1,
+   "out": "Invalid license key: 2ABC12340F0F91B6\n",
+   "exc": "",
+   "file": null
+  },
+  "rebuild": {
+   "rc": 1,
+   "out": "Invalid license key: 2ABC12340F0F91B6\n",
+   "exc": "",
+   "file": null
+  }
+ },
+ {
+  "input": [
+   "",
+   "10"
+  ],
+  "match": true,
+  "orig": {
+   "rc": 1,
+   "out": "Invalid license key: \n",
+   "exc": "",
+   "file": null
+  },
+  "rebuild": {
+   "rc": 1,
+   "out": "Invalid license key: \n",
+   "exc": "",
+   "file": null
+  }
+ },
+ {
+  "input": [
+   "ZZZZ-1234-0F0F-91B6",
+   "10"
+  ],
+  "match": true,
+  "orig": {
+   "rc": 1,
+   "out": "Invalid license key: ZZZZ-1234-0F0F-91B6\n",
+   "exc": "",
+   "file": null
+  },
+  "rebuild": {
+   "rc": 1,
+   "out": "Invalid license key: ZZZZ-1234-0F0F-91B6\n",
+   "exc": "",
+   "file": null
+  }
+ },
+ {
+  "input": [
+   "2ABC-1234-0F0F-91BZ",
+   "10"
+  ],
+  "match": true,
+  "orig": {
+   "rc": 1,
+   "out": "Invalid license key: 2ABC-1234-0F0F-91BZ\n",
+   "exc": "",
+   "file": null
+  },
+  "rebuild": {
+   "rc": 1,
+   "out": "Invalid license key: 2ABC-1234-0F0F-91BZ\n",
+   "exc": "",
+   "file": null
+  }
+ },
+ {
+  "input": [
+   "2ABC--1234-0F0F-91",
+   "10"
+  ],
+  "match": true,
+  "orig": {
+   "rc": 1,
+   "out": "Invalid license key: 2ABC--1234-0F0F-91\n",
+   "exc": "",
+   "file": null
+  },
+  "rebuild": {
+   "rc": 1,
+   "out": "Invalid license key: 2ABC--1234-0F0F-91\n",
+   "exc": "",
+   "file": null
+  }
+ },
+ {
+  "input": [
+   " 2ABC-1234-0F0F-91B",
+   "10"
+  ],
+  "match": true,
+  "orig": {
+   "rc": 1,
+   "out": "Invalid license key:  2ABC-1234-0F0F-91B\n",
+   "exc": "",
+   "file": null
+  },
+  "rebuild": {
+   "rc": 1,
+   "out": "Invalid license key:  2ABC-1234-0F0F-91B\n",
+   "exc": "",
+   "file": null
+  }
+ },
+ {
+  "input": [
+   "+ABC-1234-0F0F-91B6",
+   "10"
+  ],
+  "match": true,
+  "orig": {
+   "rc": 1,
+   "out": "Invalid license key: +ABC-1234-0F0F-91B6\n",
+   "exc": "",
+   "file": null
+  },
+  "rebuild": {
+   "rc": 1,
+   "out": "Invalid license key: +ABC-1234-0F0F-91B6\n",
+   "exc": "",
+   "file": null
+  }
+ },
+ {
+  "input": [
+   "3FFF-FFFF-FFFF-E5DE",
+   "50"
+  ],
+  "match": true,
+  "orig": {
+   "rc": 0,
+   "out": "License OK, tier=Enterprise\nPrice for 50 seats: 3366\n",
+   "exc": "",
+   "file": "[license]\nkey=3FFF-FFFF-FFFF-E5DE\ntier=3\n"
+  },
+  "rebuild": {
+   "rc": 0,
+   "out": "License OK, tier=Enterprise\nPrice for 50 seats: 3366\n",
+   "exc": "",
+   "file": "[license]\nkey=3FFF-FFFF-FFFF-E5DE\ntier=3\n"
+  }
+ },
+ {
+  "input": [
+   "1000-0000-0000-AA17",
+   "1"
+  ],
+  "match": true,
+  "orig": {
+   "rc": 0,
+   "out": "License OK, tier=Basic\nPrice for 1 seats: 99\n",
+   "exc": "",
+   "file": "[license]\nkey=1000-0000-0000-AA17\ntier=1\n"
+  },
+  "rebuild": {
+   "rc": 0,
+   "out": "License OK, tier=Basic\nPrice for 1 seats: 99\n",
+   "exc": "",
+   "file": "[license]\nkey=1000-0000-0000-AA17\ntier=1\n"
+  }
+ },
+ {
+  "input": [
+   "3000-0000-0000-8A17",
+   "51"
+  ],
+  "match": true,
+  "orig": {
+   "rc": 0,
+   "out": "License OK, tier=Enterprise\nPrice for 51 seats: 3433.32\n",
+   "exc": "",
+   "file": "[license]\nkey=3000-0000-0000-8A17\ntier=3\n"
+  },
+  "rebuild": {
+   "rc": 0,
+   "out": "License OK, tier=Enterprise\nPrice for 51 seats: 3433.32\n",
+   "exc": "",
+   "file": "[license]\nkey=3000-0000-0000-8A17\ntier=3\n"
+  }
+ },
+ {
+  "input": [
+   "DEFAULT",
+   null
+  ],
+  "match": true,
+  "orig": {
+   "rc": 0,
+   "out": "License OK, tier=Pro\nPrice for 10 seats: 841.5\n",
+   "exc": "",
+   "file": "[license]\nkey=2ABC-1234-0F0F-91B6\ntier=2\n"
+  },
+  "rebuild": {
+   "rc": 0,
+   "out": "License OK, tier=Pro\nPrice for 10 seats: 841.5\n",
+   "exc": "",
+   "file": "[license]\nkey=2ABC-1234-0F0F-91B6\ntier=2\n"
+  }
+ }
+]

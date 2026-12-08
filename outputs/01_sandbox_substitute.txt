@@ -1,0 +1,31 @@
+STAGE 1 - Sandboxie Plus SUBSTITUTE (Sandboxie needs a Windows kernel driver; cannot run on Linux)
+Substitute: throwaway Wine prefix (/workspace/win-re-demo/sandbox/prefix), snapshot files+registry before/after, local TCP listener on 127.0.0.1:8089
+
+$ wine C:\licensecheck.exe 2ABC-1234-0F0F-91B6 60
+License OK, tier=2
+Price for 60 seats: 475200 cents
+exit=0
+
+$ wine C:\licensecheck.exe 1111-2222-3333-4444
+Invalid license key: 1111-2222-3333-4444
+exit=1
+
+== New/changed files inside the sandbox prefix ==
+> drive_c/users/box/AppData/Roaming/LicenseCheck/config.ini
+
+== Content of the file it wrote ==
+[license]
+key=2ABC-1234-0F0F-91B6
+tier=2
+
+== Registry diff (user.reg, Wine font-cache timestamp noise removed) ==
+> [Software\\LicenseCheckDemo] 1796767137
+> "Activated"="yes"
+> "Tier"=dword:00000002
+> 
+
+== Registry diff (system.reg) ==
+Only Wine's own device/font timestamp churn (DriverDateData, Fonts keys); no keys created by licensecheck.exe.
+
+== Network (local listener on 127.0.0.1:8089) ==
+connection from 127.0.0.1:54074 -> b'ACTIVATE tier=2\n'

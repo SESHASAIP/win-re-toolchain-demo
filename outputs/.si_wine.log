@@ -1,0 +1,4 @@
+00b0:err:ntoskrnl:ZwLoadDriver failed to create driver L"\\Registry\\Machine\\System\\CurrentControlSet\\Services\\winebth": c00000e5
+003c:fixme:service:scmdatabase_autostart_services Auto-start service L"winebth" failed to start: 1359
+wine: Call from 00006FFFFFC85FA8 to unimplemented function ntdll.dll.RtlGetFullPathName_UEx, aborting
+wine: Unimplemented function ntdll.dll.RtlGetFullPathName_UEx called at address 00006FFFFFC85FA8 (thread 0124), starting debugger...

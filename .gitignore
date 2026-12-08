@@ -1,0 +1,21 @@
+# Installed toolchains downloaded for the demo (Ghidra 12.2, JDK 25, .NET SDK, Cutter AppImage,
+# PE-bear / System Informer / x64dbg release binaries). Not committed; see README "Reproduce".
+/tools/
+*.AppImage
+
+# npm dependencies (rea-agents is installed into rea-run/ with `npm ci`)
+node_modules/
+
+# Throwaway Wine prefixes used as the Sandboxie substitute and for the native differential test
+sandbox/prefix/
+difftest/prefix/
+
+# Raw Wine relay trace (81 MB uncompressed); the compressed copy sandbox/trace.log.gz is kept
+sandbox/trace.log
+
+# .NET intermediate build output of our own samples
+obj/
+
+# Note: no blanket bin/ rule on purpose. Vendored tools keep tracked files under
+# repos/x64dbg/bin and repos/systeminformer/tools/*/bin, and our small sample builds live in
+# samples/dotnet/bin and rebuild/dotnet_from_ilspy/out.

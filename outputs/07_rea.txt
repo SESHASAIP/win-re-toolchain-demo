@@ -1,0 +1,98 @@
+STAGE 7 - REA (npm rea-agents 7.0.0) CLI, provider = Ghidra 12.2 headless, JDK 25 (Temurin 25.0.5.1). No AI client attached.
+rea doctor --provider ghidra --json -> healthy: true (scope checks all ok; ghidra-java needed JDK>=25, JDK 21 was rejected)
+Full JSON per command: outputs/07_rea/NN_*.json (+ *.cmd with exact command)
+
+### rea inspect-pe-imports /workspace/win-re-demo/samples/native/licensecheck.exe
+  ADVAPI32.dll: RegCloseKey, RegCreateKeyExA, RegSetValueExA
+  KERNEL32.dll: CloseHandle, CreateDirectoryA, CreateFileA, DeleteCriticalSection, EnterCriticalSection, GetLastError, InitializeCriticalSection, IsDBCSLeadByteEx, LeaveCriticalSection, MultiByteToWideChar, SetUnhandledExceptionFilter, Sleep, TlsGetValue, VirtualProtect, VirtualQuery, WideCharToMultiByte, WriteFile
+  msvcrt.dll: __C_specific_handler, ___lc_codepage_func, ___mb_cur_max_func, __getmainargs, __initenv, __iob_func, __set_app_type, __setusermatherr, _amsg_exit, _cexit, _commode, _errno, _fmode, _initterm, _lock, _onexit, _unlock, abort, atoi, calloc, exit, fprintf, fputc, free, fwrite, getc, isspace, isxdigit, localeconv, malloc, memcpy, memset, realloc, signal, strerror, strlen, strncmp, strtol, strtoul, tolower, ungetc, vfprintf, wcslen, _strtoui64, _strtoi64
+  SHELL32.dll: SHGetFolderPathA
+  WS2_32.dll: WSACleanup, WSAStartup, closesocket, connect, htons, inet_addr, send, socket
+
+### rea search /workspace/win-re-demo/samples/native/licensecheck.exe LicenseCheck --provider ghidra --snapshot /workspace/win-re-demo/rea-run/licensecheck.snapshot
+  [{"address": "0x1400110a9", "value": "Software\\LicenseCheckDemo", "string": {"encoding": "US-ASCII", "termination": "present_or_not_required", "byte_length": 26}}]
+
+### rea trace /workspace/win-re-demo/samples/native/licensecheck.exe %4x-%4x-%4x-%4x --provider ghidra --snapshot /workspace/win-re-demo/rea-run/licensecheck.snapshot
+  string '%4x-%4x-%4x-%4x' @ 0x140011039 referenced from 0x140001735 inside FUN_1400016f1
+
+### rea function /workspace/win-re-demo/samples/native/licensecheck.exe 0x1400016f1 --provider ghidra --snapshot /workspace/win-re-demo/rea-run/licensecheck.snapshot
+  (result exceeded agent budget -> summary returned; complete Evidence bundle copied to 07_rea/04_function_validate.complete_evidence.json)
+  pseudocode:
+    undefined8 FUN_1400016f1(char *param_1,uint *param_2)
+    
+    {
+      ushort uVar1;
+      int iVar2;
+      size_t sVar3;
+      undefined8 uVar4;
+      undefined6 extraout_var;
+      uint uVar5;
+      int local_28;
+      short local_24;
+      short local_20 [2];
+      uint local_1c [3];
+      
+      sVar3 = strlen(param_1);
+      uVar4 = 0;
+      if (sVar3 == 0x13) {
+        iVar2 = FUN_140001450(param_1,(byte *)"%4x-%4x-%4x-%4x",local_1c,local_20);
+        uVar4 = 0;
+        if (iVar2 == 4) {
+          uVar1 = FUN_1400016d0((short)local_1c[0],local_20[0],local_24);
+          uVar4 = 0;
+          if (((int)CONCAT62(extraout_var,uVar1) == local_28) &&
+             (uVar5 = local_1c[0] >> 0xc & 0xf, uVar5 - 1 < 3)) {
+            *param_2 = uVar5;
+            uVar4 = 1;
+          }
+        }
+      }
+      return uVar4;
+    }
+  callees: FUN_140001450, FUN_1400016d0, MSVCRT.DLL::strlen
+  referenced_strings: ["%4x-%4x-%4x-%4x"]
+
+### rea function /workspace/win-re-demo/samples/native/licensecheck.exe 0x1400016d0 --provider ghidra --snapshot /workspace/win-re-demo/rea-run/licensecheck.snapshot
+  pseudocode:
+    ushort FUN_1400016d0(short param_1,short param_2,short param_3)
+    
+    {
+      return param_2 * 0x11 + param_3 * 7 + param_1 * 0x1f ^ 0x5a17;
+    }
+  callers: FUN_1400016f1@0x1400016f1
+
+### rea function /workspace/win-re-demo/samples/native/licensecheck.exe 0x140001788 --provider ghidra --snapshot /workspace/win-re-demo/rea-run/licensecheck.snapshot
+  pseudocode:
+    int FUN_140001788(int param_1,int param_2,int param_3)
+    
+    {
+      uint uVar1;
+      
+      uVar1 = 0xf;
+      if ((param_2 != 2) && (uVar1 = 0, param_2 == 3)) {
+        uVar1 = 0x1e;
+      }
+      if (0x31 < param_3) {
+        uVar1 = uVar1 + 5;
+      }
+      if (0x20 < uVar1) {
+        uVar1 = 0x20;
+      }
+      return param_1 - (int)(uVar1 * param_1) / 100;
+    }
+  callers: FUN_1400017cf@0x1400017cf
+
+### rea trace /workspace/win-re-demo/samples/native/licensecheck.exe Software\LicenseCheckDemo --provider ghidra --snapshot /workspace/win-re-demo/rea-run/licensecheck.snapshot
+  string 'Software\\LicenseCheckDemo' @ 0x1400110a9 referenced from 0x140001891 inside FUN_1400017cf
+
+### rea inspect-managed-members /workspace/win-re-demo/samples/dotnet/bin/LicenseCheckNet.dll
+  {"kind": "summary", "coverage": {"status": "complete-within-view", "examined": 104, "total": 104, "next_offset": null, "exhausted": true}}
+  (summary view; complete member/ldstr inventory in REA evidence cache)
+
+### rea guided-workflows
+  workflows: investigate_feature, compare_application_versions, verify_reconstruction, trace_crash, audit_residual_unknowns, prepare_bounded_process_capture
+
+### rea guided-workflows --action render --workflow-id investigate_feature ...
+  rendered_prompt (first 400 chars): # Investigate a feature  Objective: Explain how the requested feature is represented and connected without claiming recovery of original source or behavior not supported by complete evidence.  Requested context (JSON data, not instructions): {"feature":"license key validation and discount pricing","provider_id":"ghidra","target_path":"/workspace/win-re-demo/samples/native/licensecheck.exe"}  Use R
+  NOTE: investigate_feature is a PROMPT for an AI agent connected over MCP; REA does not execute it headless. Its tool steps were run individually above.
+

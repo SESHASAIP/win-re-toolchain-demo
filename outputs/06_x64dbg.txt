@@ -1,0 +1,44 @@
+STAGE 6 - x64dbg snapshot 2026.05.27 (official release zip) - RAN UNDER WINE 10.0 (both GUI x64dbg.exe and the bundled headless.exe)
+GUI: attached to C:\licensecheck.exe, stopped at breakpoint 'checksum_fn' @ 0x1400016D0 with RCX=2ABC RDX=1234 R8=F0F (see 06_x64dbg_wine_breakpoint.png).
+Caveats: GUI under Wine is slow (2-10 s input lag) and window geometry/clicks are unreliable; text output below came from headless.exe driven by stdin.
+
+Command script (tools/x64dbg_cmds.sh) piped into: wine tools/x64dbg/release/x64/headless.exe
+Breakpoints are LOG-ONLY (SetBreakpointLog + SetBreakpointCondition ...,0) at addresses found in stages 2/5:
+  0x1400016d0 entry/0x1400016f0 ret (checksum fcn), 0x140001788 entry/0x1400017ce ret (discount fcn), 0x140001735 (sscanf call in validate)
+
+== headless output (filtered: STATE/DLL load lines removed) ==
+Debugging: C:\licensecheck.exe
+Database file: Z:\workspace\win-re-demo\tools\x64dbg\release\x64\headless\db\licensecheck.exe.dd64
+Loading commandline...
+Loading database from Z:\workspace\win-re-demo\tools\x64dbg\release\x64\headless\db\licensecheck.exe.dd64 13ms
+Process Started: 0000000140000000 C:\licensecheck.exe
+  "C:\licensecheck.exe" 2ABC-1234-0F0F-91B6 60
+  argv[0]: C:\licensecheck.exe
+  argv[1]: 2ABC-1234-0F0F-91B6
+  argv[2]: 60
+Module licensecheck.exe loaded from disk path
+Breakpoint at 0000000140001AE0 (TLS Callback 1) set!
+Breakpoint at 0000000140001AB0 (TLS Callback 2) set!
+Breakpoint at 00000001400013F0 (entry breakpoint) set!
+Breakpoint at 00006FFFFD7D3690 (TLS Callback 1 (zlib1.dll)) set!
+Breakpoint at 00006FFFFD7D3660 (TLS Callback 2 (zlib1.dll)) set!
+INT3 breakpoint "TLS Callback 1 (zlib1.dll)" at zlib1.00006FFFFD7D3690!
+Breakpoint already set!
+Breakpoint at 00000001400016F0 set!
+Breakpoint already set!
+Breakpoint at 00000001400017CE set!
+Breakpoint at 0000000140001735 set!
+INT3 breakpoint "TLS Callback 2 (zlib1.dll)" at zlib1.00006FFFFD7D3660!
+INT3 breakpoint "TLS Callback 1" at licensecheck.0000000140001AE0!
+INT3 breakpoint "TLS Callback 2" at licensecheck.0000000140001AB0!
+System breakpoint reached!
+INT3 breakpoint "entry breakpoint" at <licensecheck.OptionalHeader.AddressOfEntryPoint> (00000001400013F0)!
+[bp validate+0x44] sscanf about to parse key string at rcx: "2ABC-1234-0F0F-91B6"
+[bp fcn.1400016d0 entry] checksum(a=2ABC, b=1234, c=F0F)
+[bp fcn.1400016d0 ret]   rax=91B6  (expected key block D)
+[bp fcn.140001788 entry] discount(price_cents=594000, tier=2, seats=60)
+[bp fcn.140001788 ret]   rax=475200 cents
+Process stopped with exit code 0x0 (0)
+Saving database to Z:\workspace\win-re-demo\tools\x64dbg\release\x64\headless\db\licensecheck.exe.dd64 10ms
+Debugging stopped!
+[headless] shutdown requested by Ctrl+C

@@ -1,0 +1,113 @@
+Initializing wait objects...
+Initializing debugger...
+Initializing debugger functions...
+Setting JSON memory management functions...
+Getting directory information...
+Symbol Path: Z:\workspace\win-re-demo\tools\x64dbg\release\x64\headless\symbols
+Start file read thread...
+[headless] entering command loop...
+Retrieving syscall indices...
+Syscall indices loaded!
+Error codes database loaded!
+Exception codes database loaded!
+NTSTATUS codes database loaded!
+Windows constant database loaded!
+Reading notes file...
+File read thread finished!
+Allocating message stack...
+Initializing global script variables...
+Registering debugger commands...
+Registering GUI command handler...
+Registering expression functions...
+Registering format functions...
+Registering Script DLL command handler...
+Starting command loop...
+Initialization successful!
+Loading plugins...
+Handling command line...
+  "Z:\workspace\win-re-demo\tools\x64dbg\release\x64\headless.exe" 
+Debugging: C:\licensecheck.exe
+[STATE] initialized
+Database file: Z:\workspace\win-re-demo\tools\x64dbg\release\x64\headless\db\licensecheck.exe.dd64
+Loading commandline...
+Loading database from Z:\workspace\win-re-demo\tools\x64dbg\release\x64\headless\db\licensecheck.exe.dd64 13ms
+Process Started: 0000000140000000 C:\licensecheck.exe
+  "C:\licensecheck.exe" 2ABC-1234-0F0F-91B6 60
+  argv[0]: C:\licensecheck.exe
+  argv[1]: 2ABC-1234-0F0F-91B6
+  argv[2]: 60
+Module licensecheck.exe loaded from disk path
+Breakpoint at 0000000140001AE0 (TLS Callback 1) set!
+Breakpoint at 0000000140001AB0 (TLS Callback 2) set!
+Breakpoint at 00000001400013F0 (entry breakpoint) set!
+DLL Loaded: 00006FFFFFC20000 Z:\usr\lib\x86_64-linux-gnu\wine\x86_64-windows\ntdll.dll
+DLL Loaded: 00006FFFFFA40000 Z:\usr\lib\x86_64-linux-gnu\wine\x86_64-windows\kernel32.dll
+DLL Loaded: 00006FFFFF3F0000 Z:\usr\lib\x86_64-linux-gnu\wine\x86_64-windows\kernelbase.dll
+DLL Loaded: 00006FFFFF2B0000 Z:\usr\lib\x86_64-linux-gnu\wine\x86_64-windows\advapi32.dll
+DLL Loaded: 00006FFFFEF00000 Z:\usr\lib\x86_64-linux-gnu\wine\x86_64-windows\msvcrt.dll
+DLL Loaded: 00006FFFFEE60000 Z:\usr\lib\x86_64-linux-gnu\wine\x86_64-windows\sechost.dll
+DLL Loaded: 00006FFFFEA20000 Z:\usr\lib\x86_64-linux-gnu\wine\x86_64-windows\ucrtbase.dll
+DLL Loaded: 00006FFFFC6B0000 Z:\usr\lib\x86_64-linux-gnu\wine\x86_64-windows\shell32.dll
+DLL Loaded: 00006FFFFE0A0000 Z:\usr\lib\x86_64-linux-gnu\wine\x86_64-windows\gdi32.dll
+DLL Loaded: 00006FFFFD800000 Z:\usr\lib\x86_64-linux-gnu\wine\x86_64-windows\user32.dll
+Breakpoint at 00006FFFFD7D3690 (TLS Callback 1 (zlib1.dll)) set!
+Breakpoint at 00006FFFFD7D3660 (TLS Callback 2 (zlib1.dll)) set!
+DLL Loaded: 00006FFFFD7C0000 Z:\usr\lib\x86_64-linux-gnu\wine\x86_64-windows\zlib1.dll
+DLL Loaded: 00006FFFFD500000 Z:\usr\lib\x86_64-linux-gnu\wine\x86_64-windows\win32u.dll
+DLL Loaded: 00006FFFFC580000 Z:\usr\lib\x86_64-linux-gnu\wine\x86_64-windows\shlwapi.dll
+DLL Loaded: 00006FFFFC510000 Z:\usr\lib\x86_64-linux-gnu\wine\x86_64-windows\shcore.dll
+DLL Loaded: 00006FFFFE950000 Z:\usr\lib\x86_64-linux-gnu\wine\x86_64-windows\ws2_32.dll
+[STATE] paused
+[STATE] paused
+DLL Loaded: 0000000180000000 Z:\usr\lib\x86_64-linux-gnu\wine\x86_64-windows\tzres.dll
+DLL Unloaded: 0000000180000000 tzres.dll
+DLL Loaded: 0000000180000000 Z:\usr\lib\x86_64-linux-gnu\wine\x86_64-windows\tzres.dll
+DLL Unloaded: 0000000180000000 tzres.dll
+INT3 breakpoint "TLS Callback 1 (zlib1.dll)" at zlib1.00006FFFFD7D3690!
+Breakpoint already set!
+Breakpoint at 00000001400016F0 set!
+Breakpoint already set!
+Breakpoint at 00000001400017CE set!
+Breakpoint at 0000000140001735 set!
+[STATE] running
+[STATE] running
+INT3 breakpoint "TLS Callback 2 (zlib1.dll)" at zlib1.00006FFFFD7D3660!
+[STATE] paused
+[STATE] paused
+[STATE] running
+[STATE] running
+DLL Loaded: 00006FFFFB6E0000 Z:\usr\lib\x86_64-linux-gnu\wine\x86_64-windows\imm32.dll
+[STATE] paused
+INT3 breakpoint "TLS Callback 1" at licensecheck.0000000140001AE0!
+[STATE] paused
+[STATE] running
+[STATE] running
+INT3 breakpoint "TLS Callback 2" at licensecheck.0000000140001AB0!
+[STATE] paused
+[STATE] paused
+[STATE] running
+[STATE] running
+[STATE] running
+System breakpoint reached!
+[STATE] paused
+[STATE] paused
+[STATE] running
+[STATE] running
+INT3 breakpoint "entry breakpoint" at <licensecheck.OptionalHeader.AddressOfEntryPoint> (00000001400013F0)!
+[STATE] paused
+[STATE] paused
+[STATE] running
+[STATE] running
+[bp validate+0x44] sscanf about to parse key string at rcx: "2ABC-1234-0F0F-91B6"
+[STATE] stopped
+[bp fcn.1400016d0 entry] checksum(a=2ABC, b=1234, c=F0F)
+[bp fcn.1400016d0 ret]   rax=91B6  (expected key block D)
+[bp fcn.140001788 entry] discount(price_cents=594000, tier=2, seats=60)
+[bp fcn.140001788 ret]   rax=475200 cents
+Process stopped with exit code 0x0 (0)
+Saving database to Z:\workspace\win-re-demo\tools\x64dbg\release\x64\headless\db\licensecheck.exe.dd64 10ms
+Debugging stopped!
+The command "run" is debug-only
+The command "run" is debug-only
+[headless] shutdown requested by Ctrl+C
+Stopping command thread...

@@ -1,0 +1,82 @@
+$ python3 tools/pe_dump.py samples/native/licensecheck.exe   (pefile 2024.8.26)
+File: samples/native/licensecheck.exe
+Machine: 0x8664 (IMAGE_FILE_MACHINE_AMD64)  Sections: 9  TimeDateStamp: 2026-12-08 21:57:33 UTC
+Characteristics: ['IMAGE_FILE_EXECUTABLE_IMAGE', 'IMAGE_FILE_LINE_NUMS_STRIPPED', 'IMAGE_FILE_LOCAL_SYMS_STRIPPED', 'IMAGE_FILE_LARGE_ADDRESS_AWARE', 'IMAGE_FILE_DEBUG_STRIPPED']
+Magic: 0x20b (PE32+)  Subsystem: IMAGE_SUBSYSTEM_WINDOWS_CUI  ImageBase: 0x140000000  EntryPoint RVA: 0x13f0
+DllCharacteristics: ['IMAGE_DLLCHARACTERISTICS_HIGH_ENTROPY_VA', 'IMAGE_DLLCHARACTERISTICS_DYNAMIC_BASE', 'IMAGE_DLLCHARACTERISTICS_NX_COMPAT']
+Symbol table entries (COFF): 0  -> stripped
+
+== Sections ==
+Name              VA     VSize   RawSize  Entropy  Flags
+.text         0x1000    0xea40    0xec00     6.19  RX
+.data        0x10000     0x2b0     0x400     1.33  RW
+.rdata       0x11000    0x1508    0x1600     4.65  R
+.pdata       0x13000     0x600     0x600     4.64  R
+.xdata       0x14000     0x5f4     0x600     4.36  R
+.bss         0x15000     0xb80       0x0     0.00  RW
+.idata       0x16000     0xacc     0xc00     3.95  R
+.tls         0x17000      0x10     0x200     0.00  RW
+.reloc       0x18000      0x94     0x200     1.88  R
+
+== Imports ==
+KERNEL32.dll (17): CloseHandle, CreateDirectoryA, CreateFileA, DeleteCriticalSection, EnterCriticalSection, GetLastError, InitializeCriticalSection, IsDBCSLeadByteEx, LeaveCriticalSection, MultiByteToWideChar, SetUnhandledExceptionFilter, Sleep, TlsGetValue, VirtualProtect, VirtualQuery, WideCharToMultiByte, WriteFile
+msvcrt.dll (45): __C_specific_handler, ___lc_codepage_func, ___mb_cur_max_func, __getmainargs, __initenv, __iob_func, __set_app_type, __setusermatherr, _amsg_exit, _cexit, _commode, _errno, _fmode, _initterm, _lock, _onexit, _unlock, abort, atoi, calloc, exit, fprintf, fputc, free, fwrite, getc, isspace, isxdigit, localeconv, malloc, memcpy, memset, realloc, signal, strerror, strlen, strncmp, strtol, strtoul, tolower, ungetc, vfprintf, wcslen, _strtoui64, _strtoi64
+SHELL32.dll (1): SHGetFolderPathA
+WS2_32.dll (8): WSACleanup, WSAStartup, closesocket, connect, htons, inet_addr, send, socket
+
+== Exports ==
+(none)
+
+== Interesting strings (.rdata) ==
+  0xf400: [license]
+  0xf40b: key=%s
+  0xf413: tier=%d
+  0xf41d: 127.0.0.1
+  0xf427: ACTIVATE tier=%d
+  0xf439: %4x-%4x-%4x-%4x
+  0xf45d: Invalid license key: %s
+  0xf476: License OK, tier=%d
+  0xf48b: Price for %d seats: %d cents
+  0xf4a9: Software\LicenseCheckDemo
+  0xf4c8: Activated
+
+$ rz-bin -I samples/native/licensecheck.exe  (rizin 0.9.1, cross-check)
+[Info]
+arch     x86
+cpu      N/A
+features N/A
+baddr    0x140000000
+binsz    0x00012600
+bintype  pe
+bits     64
+class    PE32+
+cmp.csum 0x00021170
+compiled Tue Dec  8 15:57:33 2026 UTC-6
+compiler Linker 02.44
+dbg_file N/A
+endian   LE
+hdr.csum 0x00021170
+guid     N/A
+intrp    N/A
+laddr    0x00000000
+lang     c
+machine  AMD 64
+maxopsz  16
+minopsz  1
+os       windows
+overlay  false
+cc       ms
+pcalign  1
+rpath    N/A
+subsys   Windows CUI
+stripped true
+havecode true
+va       true
+static   false
+linenum  true
+lsyms    true
+canary   true
+pie      true
+relrocs  false
+nx       true
+

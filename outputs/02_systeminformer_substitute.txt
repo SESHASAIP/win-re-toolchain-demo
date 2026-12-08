@@ -1,0 +1,92 @@
+STAGE 2 - System Informer
+ATTEMPT: wine tools/si/amd64/SystemInformer.exe (v4.0.26241.138 official bin zip) under Wine 10.0
+RESULT: FAILED. Wine log:
+wine: Call from 00006FFFFFC85FA8 to unimplemented function ntdll.dll.RtlGetFullPathName_UEx, aborting
+wine: Unimplemented function ntdll.dll.RtlGetFullPathName_UEx called at address 00006FFFFFC85FA8 (thread 0124), starting debugger...
+
+SUBSTITUTE: Wine debug channels  WINEDEBUG=+relay,+loaddll,+winsock,+reg  on licensecheck.exe (stripped build),
+filtered to the sample's own thread (00ec) and to calls whose return address lies inside the exe image (0x140000000+).
+Total trace: 1147022 lines (all Wine processes incl. services); calls made directly by the exe: 158
+
+== DLLs the sample pulled in (from +loaddll, sample thread) ==
+C:\\licensecheck.exe (native)
+C:\\windows\\system32\\ADVAPI32.dll (builtin)
+C:\\windows\\system32\\SHELL32.dll (builtin)
+C:\\windows\\system32\\WS2_32.dll (builtin)
+C:\\windows\\system32\\gdi32.dll (builtin)
+C:\\windows\\system32\\imm32.dll (builtin)
+C:\\windows\\system32\\kernel32.dll (builtin)
+C:\\windows\\system32\\kernelbase.dll (builtin)
+C:\\windows\\system32\\msvcrt.dll (builtin)
+C:\\windows\\system32\\sechost.dll (builtin)
+C:\\windows\\system32\\shcore.dll (builtin)
+C:\\windows\\system32\\shlwapi.dll (builtin)
+C:\\windows\\system32\\ucrtbase.dll (builtin)
+C:\\windows\\system32\\user32.dll (builtin)
+C:\\windows\\system32\\win32u.dll (builtin)
+C:\\windows\\system32\\zlib1.dll (builtin)
+
+== API call counts made by the exe itself ==
+     52 msvcrt.fputc
+     16 msvcrt._errno
+     15 msvcrt.isxdigit
+     14 msvcrt.__iob_func
+      7 msvcrt.strlen
+      7 msvcrt.isspace
+      5 msvcrt.malloc
+      4 msvcrt.strtoul
+      3 msvcrt.memcpy
+      2 msvcrt.localeconv
+      2 msvcrt._unlock
+      2 msvcrt._onexit
+      2 msvcrt._lock
+      2 msvcrt._initterm
+      2 advapi32.RegSetValueExA
+      1 ws2_32.socket
+      1 ws2_32.send
+      1 ws2_32.inet_addr
+      1 ws2_32.htons
+      1 ws2_32.connect
+      1 ws2_32.closesocket
+      1 ws2_32.WSAStartup
+      1 ws2_32.WSACleanup
+      1 shell32.SHGetFolderPathA
+      1 ntdll.RtlInitializeCriticalSection
+      1 msvcrt.tolower
+      1 msvcrt.free
+      1 msvcrt.exit
+      1 msvcrt.atoi
+      1 msvcrt.__set_app_type
+      1 msvcrt.__getmainargs
+      1 advapi32.RegCreateKeyExA
+      1 advapi32.RegCloseKey
+      1 KERNEL32.WriteFile
+      1 KERNEL32.SetUnhandledExceptionFilter
+      1 KERNEL32.CreateFileA
+      1 KERNEL32.CreateDirectoryA
+      1 KERNEL32.CloseHandle
+
+== Behavioural calls in order (file / registry / network), with return address inside the exe ==
+Call shell32.SHGetFolderPathA(00000000,0000001a,00000000,00000000,7ffffe2ffcb0) ret=14000150a
+Call KERNEL32.CreateDirectoryA(7ffffe2ffcb0 "C:\\users\\box\\AppData\\Roaming\\LicenseCheck",00000000) ret=140001556
+Call KERNEL32.CreateFileA(7ffffe2ffcb0 "C:\\users\\box\\AppData\\Roaming\\LicenseCheck\\config.ini",40000000,00000000,00000000,7fff00000002,00000080,00000000) ret=1400015a8
+Call KERNEL32.WriteFile(00000058,7ffffe2ffbb0,0000002c,7ffffe2ffbac,00000000) ret=1400015f2
+Call KERNEL32.CloseHandle(00000058) ret=1400015fb
+Call advapi32.RegCreateKeyExA(ffffffff80000001,1400110a9 "Software\\LicenseCheckDemo",00000000,00000000,100000000,00020006,00000000,7ffffe2ffe50,00000000) ret=1400018a5
+Call advapi32.RegSetValueExA(00000058,1400110c3 "Tier",00000000,00000004,7ffffe2ffe4c,00000004) ret=14000191b
+Call advapi32.RegSetValueExA(00000058,1400110c8 "Activated",00000000,00000001,1400110d2,00000004) ret=140001949
+Call advapi32.RegCloseKey(00000058) ret=140001954
+Call ws2_32.WSAStartup(00000202,7ffffe2ffc30) ret=14000161c
+Call ws2_32.socket(00000002,00000001,00000006) ret=140001641
+Call ws2_32.htons(00001f99) ret=140001664
+Call ws2_32.inet_addr(14001101d "127.0.0.1") ret=140001676
+Call ws2_32.connect(00000058,7ffffe2ffc20,00000010) ret=14000168e
+Call ws2_32.send(00000058,7ffffe2ffbe0,00000010,00000000) ret=1400016ce
+Call ws2_32.closesocket(00000058) ret=14000169b
+Call ws2_32.WSACleanup() ret=140001650
+
+== Winsock channel ==
+00ec:trace:winsock:socket af=2 type=1 protocol=6
+00ec:trace:winsock:connect socket 0x58, addr { family AF_INET, address 127.0.0.1, port 8089 }, len 16
+00ec:trace:winsock:WS2_sendto status 0.
+00ec:trace:winsock:closesocket 0x58
