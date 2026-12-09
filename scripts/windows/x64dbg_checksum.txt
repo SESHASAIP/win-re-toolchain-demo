@@ -1,0 +1,28 @@
+# x64dbg command script for stage 6 (one command per line; '#' lines are skipped by stage6_x64dbg.ps1).
+# Fed line by line to x64dbg's headless.exe on stdin. {EXE} and {ARGS} are filled in by the runner.
+# Log-only breakpoints (condition 0 = never pause) at the addresses found in stages 2 and 5.
+init "{EXE}", "{ARGS}"
+bp 1400016d0
+SetBreakpointLog 1400016d0, "[bp fcn.1400016d0 entry] checksum(a={x:ecx}, b={x:edx}, c={x:r8d})"
+SetBreakpointCondition 1400016d0, 0
+bp 1400016f0
+SetBreakpointLog 1400016f0, "[bp fcn.1400016d0 ret]   rax={x:eax}  (expected key block D)"
+SetBreakpointCondition 1400016f0, 0
+bp 140001788
+SetBreakpointLog 140001788, "[bp fcn.140001788 entry] discount(price_cents={d:ecx}, tier={d:edx}, seats={d:r8d})"
+SetBreakpointCondition 140001788, 0
+bp 1400017ce
+SetBreakpointLog 1400017ce, "[bp fcn.140001788 ret]   rax={d:eax} cents"
+SetBreakpointCondition 1400017ce, 0
+bp 140001735
+SetBreakpointLog 140001735, "[bp validate+0x44] sscanf about to parse key string at rcx: {s:rcx}"
+SetBreakpointCondition 140001735, 0
+run
+run
+run
+run
+run
+run
+run
+run
+exit
