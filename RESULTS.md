@@ -1,5 +1,7 @@
 # Windows reverse-engineering chain: results on two sample apps
 
+> These are the results of the original **Linux-mode** run. The repo now also has a native **Windows mode** (`run.py --mode windows`, `scripts/windows/`); see [README.md](README.md#which-tools-are-real-in-each-mode) for what is real vs substituted in each mode.
+
 **Box:** Debian 13 Linux. No Windows anywhere, so every Windows-only tool either ran under **Wine 10.0** or was **replaced by a substitute**, and each one is labelled below.
 **Targets** (I wrote these as ground truth, in `samples/`):
 - `samples/native/licensecheck.exe`: x64 Win32 console app built with mingw-w64 -O1, **stripped** (no symbols). `licensecheck_symbols.exe` is the same build with symbols, used only for grading.

@@ -1,0 +1,120 @@
+# Staged copy of the CI workflow. To enable it: git mv ci/github-actions-ci.yml .github/workflows/ci.yml
+# (pushing files under .github/workflows needs a GitHub token with the `workflow` scope).
+# CI proof for both modes. GUI tools (PE-bear, Cutter GUI, x64dbg GUI, System Informer) and the
+# Sandboxie kernel driver cannot run on GitHub-hosted runners: those stages are skipped here and
+# documented in README.md. Everything scripted is exercised.
+name: ci
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  linux:
+    name: Linux mode (Wine)
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install Wine, mingw-w64, pefile
+        run: |
+          sudo dpkg --add-architecture i386
+          sudo apt-get update -qq
+          sudo DEBIAN_FRONTEND=noninteractive apt-get install -y -qq wine64 wine gcc-mingw-w64-x86-64 python3-pefile
+          wine --version; x86_64-w64-mingw32-gcc --version | head -1
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: |
+            8.0.x
+            10.0.x
+      - name: Build samples + rebuilds from source (localbuild/)
+        run: python3 run.py --mode linux --stage build
+      - name: PE dump (stage 3 text)
+        run: python3 run.py --mode linux --stage pe
+      - name: Difftests on the committed binaries (expect 56/56 each)
+        run: python3 run.py --mode linux --stage difftest
+      - name: Difftests on the freshly built binaries (expect 56/56 each)
+        run: python3 run.py --mode linux --stage difftest --built
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: linux-mode-results
+          path: |
+            outputs/linux-run/
+            outputs/R1_dotnet_ilspy_difftest.json
+            outputs/R2_native_rebuild_difftest.json
+
+  windows:
+    name: Windows mode (native)
+    runs-on: windows-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: |
+            8.0.x
+            10.0.x
+      - name: Toolchain (mingw gcc if not preinstalled, ilspycmd, x64dbg snapshot, pefile)
+        shell: pwsh
+        run: |
+          python -m pip install --quiet pefile
+          ./scripts/windows/setup.ps1 -SkipGui -NoWinget -Only gcc,ilspycmd,x64dbg,pefile
+      - name: Build samples + rebuilds natively with mingw gcc + dotnet (localbuild/)
+        run: python run.py --mode windows --stage build
+      - name: PE dump (stage 3, Windows PowerShell 5.1 via powershell.exe)
+        shell: powershell
+        run: powershell -NoProfile -ExecutionPolicy Bypass -File scripts\windows\stage3_pe.ps1
+      - name: ILSpy decompile + build of the decompiled project (stage 4)
+        run: python run.py --mode windows --stage ilspy
+      - name: Difftests on the committed binaries, exe run directly, winreg + APPDATA (expect 56/56 each)
+        run: python run.py --mode windows --stage difftest
+      - name: Difftests on the binaries built on this runner (expect 56/56 each)
+        run: python run.py --mode windows --stage difftest --built
+      - name: Stage 2 scripted process evidence (modules / TCP; no System Informer GUI)
+        continue-on-error: true
+        run: python run.py --mode windows --stage process
+      - name: Stage 1 snapshot-diff substitute (Sandboxie driver not installable on hosted runners)
+        continue-on-error: true
+        run: python run.py --mode windows --stage sandbox
+      - name: x64dbg headless.exe with log-only breakpoints (stage 6)
+        continue-on-error: true
+        run: python run.py --mode windows --stage x64dbg
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: windows-mode-results
+          path: outputs/windows*/
+
+  windows-rea:
+    name: Windows mode - Cutter/rizin + REA with Ghidra (experimental)
+    runs-on: windows-latest
+    timeout-minutes: 60
+    continue-on-error: true
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '25'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Ghidra 12.2, REA (npm ci), Cutter zip
+        shell: pwsh
+        run: ./scripts/windows/setup.ps1 -SkipGui -NoWinget -Only ghidra,rea,cutter
+      - name: Stage 5 (rizin + rz-ghidra from the Cutter zip)
+        run: python run.py --mode windows --stage cutter
+      - name: Stage 7 (REA + Ghidra headless)
+        run: python run.py --mode windows --stage rea
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: windows-rea-results
+          path: outputs/windows*/

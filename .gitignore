@@ -1,6 +1,7 @@
 # Installed toolchains downloaded for the demo (Ghidra 12.2, JDK 25, .NET SDK, Cutter AppImage,
 # PE-bear / System Informer / x64dbg release binaries). Not committed; see README "Reproduce".
 /tools/
+/tools
 *.AppImage
 
 # npm dependencies (rea-agents is installed into rea-run/ with `npm ci`)
@@ -19,3 +20,15 @@ obj/
 # Note: no blanket bin/ rule on purpose. Vendored tools keep tracked files under
 # repos/x64dbg/bin and repos/systeminformer/tools/*/bin, and our small sample builds live in
 # samples/dotnet/bin and rebuild/dotnet_from_ilspy/out.
+
+# Binaries built from source by scripts/linux/build.sh or scripts/windows/build.ps1 (run.py --stage build).
+# The committed samples/ and rebuild/ binaries stay the analysed targets (stage addresses refer to them).
+/localbuild/
+
+# Per-run scratch of the Windows mode (Sandboxie/snapshot diff, process evidence)
+/outputs/windows/scratch/
+
+# run.py per-stage console logs
+/outputs/linux-run/
+/outputs/windows-run/
+/outputs/linux/
